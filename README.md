@@ -1,59 +1,28 @@
-# Damn Vulnerable DeFi
+# Damn Vulnerable DeFi v4 — Soluciones (15/18)
 
-Damn Vulnerable DeFi is _the_ smart contract security playground for developers, security researchers and educators.
+Soluciones desarrolladas y verificadas en **Termux/Android** usando **Foundry 1.10.1**, **solc 0.8.37** y **Slither 0.11.6**.
 
-Perhaps the most sophisticated vulnerable set of Solidity smart contracts ever witnessed, it features flashloans, price oracles, governance, NFTs, DEXs, lending pools, smart contract wallets, timelocks, vaults, meta-transactions, token distributions, upgradeability and more.
+## Estado: 15/18 resueltos
 
-Use Damn Vulnerable DeFi to:
+### Resueltos
+01 Unstoppable · 02 Naive Receiver · 03 Truster · 04 Side Entrance · 05 The Rewarder · 06 Selfie · 07 Compromised · 09 Puppet V2 · 10 Free Rider · 11 Backdoor · 12 Climber · 14 Puppet V3 · 15 ABI Smuggling · 16 Shards · 18 Withdrawal
 
-- Sharpen your auditing and bug-hunting skills.
-- Learn how to detect, test and fix flaws in realistic scenarios to become a security-minded developer.
-- Benchmark smart contract security tooling.
-- Create educational content on smart contract security with articles, tutorials, talks, courses, workshops, trainings, CTFs, etc. 
+### Bloqueados por limitaciones de entorno (Termux/Android)
+- **08 Puppet V1** — `InvalidJump` en bytecode Vyper 0.1.0b4 (`UniswapV1Exchange.json`, CVE-2020-37288)
+- **13 Wallet Mining** — `solc 0.8.25` sin binario ARM64 + `SIGSYS` (seccomp Android) + `evm_version = "osaka"` por default en Foundry 1.10.1-dev
+- **17 Curvy Puppet** — `InvalidJump` en bytecode Vyper del Curve pool (`get_virtual_price()`)
 
-## Install
+## Verificación
 
-1. Clone the repository.
-2. Checkout the latest release (for example, `git checkout v4.1.0`)
-3. Rename the `.env.sample` file to `.env` and add a valid RPC URL. This is only needed for the challenges that fork mainnet state.
-4. Either install [Foundry](https://book.getfoundry.sh/getting-started/installation), or use the [provided devcontainer](./.devcontainer/) (In VSCode, open the repository as a devcontainer with the command "Devcontainer: Open Folder in Container...")
-5. Run `forge build` to initialize the project.
+```bash
+forge test
+```
 
-## Usage
+Resultado: **31 passed, 4 failed, 0 skipped (35 total)** — los 4 fallos corresponden exclusivamente a los 3 retos bloqueados.
 
-Each challenge is made up of:
+## Estructura
 
-- A prompt located in `src/<challenge-name>/README.md`.
-- A set of contracts located in `src/<challenge-name>/`.
-- A [Foundry test](https://book.getfoundry.sh/forge/tests) located in `test/<challenge-name>/<ChallengeName>.t.sol`.
-
-To solve a challenge:
-
-1. Read the challenge's prompt.
-2. Uncover the flaw(s) in the challenge's smart contracts.
-3. Code your solution in the corresponding test file.
-4. Try your solution with `forge test --mp test/<challenge-name>/<ChallengeName>.t.sol`.
-
-> In challenges that restrict the number of transactions, you might need to run the test with the `--isolate` flag.
-
-If the test passes, you've solved the challenge!
-
-Challenges may have more than one possible solution.
-
-### Rules
-
-- You must always use the `player` account.
-- You must not modify the challenges' initial nor final conditions.
-- You can code and deploy your own smart contracts.
-- You can use Foundry's cheatcodes to advance time when necessary.
-- You can import external libraries that aren't installed, although it shouldn't be necessary.
-
-## Troubleshooting
-
-You can ask the community for help in [the discussions section](https://github.com/theredguild/damn-vulnerable-defi/discussions).
-
-## Disclaimer
-
-All code, practices and patterns in this repository are DAMN VULNERABLE and for educational purposes only.
-
-DO NOT USE IN PRODUCTION.
+- `test/<challenge>/` — Soluciones de cada reto
+- `src/` — Contratos base con pragmas relajados a `^0.8.0`
+- Rama de soluciones: `solutions-work`
+- Tag de cierre: `v15-18`
