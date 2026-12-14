@@ -10,6 +10,7 @@ import {IUniswapV2Router02} from "@uniswap/v2-periphery/contracts/interfaces/IUn
 import {DamnValuableToken} from "../../src/DamnValuableToken.sol";
 import {FreeRiderNFTMarketplace} from "../../src/free-rider/FreeRiderNFTMarketplace.sol";
 import {FreeRiderRecoveryManager} from "../../src/free-rider/FreeRiderRecoveryManager.sol";
+import {FreeRiderAttacker} from "./FreeRiderAttacker.sol";
 import {DamnValuableNFT} from "../../src/DamnValuableNFT.sol";
 
 contract FreeRiderChallenge is Test {
@@ -123,7 +124,15 @@ contract FreeRiderChallenge is Test {
      * CODE YOUR SOLUTION HERE
      */
     function test_freeRider() public checkSolvedByPlayer {
-        
+        FreeRiderAttacker attacker = new FreeRiderAttacker(
+            weth,
+            uniswapPair,
+            marketplace,
+            recoveryManager,
+            nft,
+            player
+        );
+        attacker.startAttack();
     }
 
     /**
