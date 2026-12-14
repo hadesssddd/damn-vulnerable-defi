@@ -12,3 +12,9 @@ docs/
 
 # Dotenv file
 .env
+
+# Backups y archivos temporales
+src.bak/
+test.bak/
+foundry.lock
+foundry.toml.current
