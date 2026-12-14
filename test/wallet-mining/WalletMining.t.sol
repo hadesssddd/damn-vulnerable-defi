@@ -163,6 +163,8 @@ contract WalletMiningChallenge is Test {
     /**
      * CHECKS SUCCESS CONDITIONS - DO NOT TOUCH
      */
+
+
     function _isSolved() private view {
         // Factory account must have code
         assertNotEq(address(walletDeployer.cook()).code.length, 0, "No code at factory address");
